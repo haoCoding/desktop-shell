@@ -1,0 +1,23 @@
+[package]
+name = "desktop-shell"
+version = "0.1.0"
+description = "Cross-platform desktop app starter built with Tauri 2 and React"
+authors = ["haoCoding"]
+license = "MIT"
+repository = "https://github.com/haoCoding/desktop-shell"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-store = "2"
+tauri-plugin-window-state = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
